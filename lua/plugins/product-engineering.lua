@@ -7,10 +7,18 @@ return {
     "neovim/nvim-lspconfig",
     opts = function(_, opts)
       opts.servers = opts.servers or {}
-      -- Primary application stack: TypeScript, React, React Native, Expo, Hono,
-      -- tRPC, Drizzle and Zod.
+
+      -- First-class TypeScript / JavaScript support.
       opts.servers.vtsls = {}
       opts.servers.eslint = {}
+
+      -- Backend and systems languages.
+      opts.servers.gopls = {}
+      opts.servers.rust_analyzer = {}
+      opts.servers.pyright = {}
+      opts.servers.ruff = {}
+
+      -- Configuration and scripting languages.
       opts.servers.lua_ls = {}
       opts.servers.jsonls = {}
       opts.servers.yamlls = {}
@@ -26,9 +34,13 @@ return {
     opts = function(_, opts)
       opts.ensure_installed = opts.ensure_installed or {}
       vim.list_extend(opts.ensure_installed, {
-        "bash", "css", "dockerfile", "html", "javascript", "jsdoc", "json", "jsonc",
-        "lua", "markdown", "markdown_inline", "regex", "sql", "tsx", "typescript",
-        "vim", "vimdoc", "yaml", "toml", "diff", "gitcommit",
+        -- Web / TypeScript
+        "javascript", "jsdoc", "typescript", "tsx", "html", "css", "json", "jsonc",
+        -- Backend / systems
+        "go", "gomod", "gosum", "gowork", "rust", "python", "requirements", "sql",
+        -- Config / tooling
+        "bash", "dockerfile", "lua", "markdown", "markdown_inline", "yaml", "toml",
+        "vim", "vimdoc", "regex", "diff", "gitcommit",
       })
     end,
   },
@@ -37,10 +49,20 @@ return {
     opts = function(_, opts)
       opts.ensure_installed = opts.ensure_installed or {}
       vim.list_extend(opts.ensure_installed, {
-        "vtsls", "eslint-lsp", "lua-language-server", "json-lsp",
-        "yaml-language-server", "css-lsp", "html-lsp", "bash-language-server",
-        "dockerfile-language-server", "taplo", "prettierd", "stylua",
-        "shfmt", "shellcheck",
+        -- JavaScript / TypeScript
+        "vtsls", "eslint-lsp", "prettierd",
+        -- Go
+        "gopls", "goimports",
+        -- Rust
+        "rust-analyzer",
+        -- Python
+        "pyright", "ruff",
+        -- Other languages / config
+        "lua-language-server", "json-lsp", "yaml-language-server",
+        "css-lsp", "html-lsp", "bash-language-server",
+        "dockerfile-language-server", "taplo",
+        -- Formatters / shell tooling
+        "stylua", "shfmt", "shellcheck",
       })
     end,
   },
@@ -49,16 +71,22 @@ return {
     opts = function(_, opts)
       opts.formatters_by_ft = opts.formatters_by_ft or {}
       opts.formatters_by_ft = vim.tbl_deep_extend("force", opts.formatters_by_ft, {
+        -- First-class web formatting
         javascript = { "prettierd" },
         javascriptreact = { "prettierd" },
-        json = { "prettierd" },
-        jsonc = { "prettierd" },
         typescript = { "prettierd" },
         typescriptreact = { "prettierd" },
+        json = { "prettierd" },
+        jsonc = { "prettierd" },
         css = { "prettierd" },
         html = { "prettierd" },
         markdown = { "prettierd" },
         yaml = { "prettierd" },
+        -- Backend formatting
+        go = { "goimports", "gofmt" },
+        rust = { "rustfmt" },
+        python = { "ruff_format" },
+        -- Neovim / shell config
         lua = { "stylua" },
         sh = { "shfmt" },
         bash = { "shfmt" },
